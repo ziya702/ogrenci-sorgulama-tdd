@@ -10,3 +10,9 @@ def test_s1_initial_form_and_message(client):
         assert f'id="{element_id}"' in html
     assert "Öğrenci numarası giriniz." in html
     assert 'id="result-card"' not in html
+
+
+def test_s2_shows_ada(client):
+    html = client.get("/", {"student_no": "20260001"}).content.decode("utf-8")
+    assert 'id="result-card"' in html
+    assert "Ada Deniz" in html and "20260001" in html

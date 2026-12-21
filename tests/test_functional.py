@@ -2,6 +2,7 @@ import unittest
 
 from selenium import webdriver
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
 
@@ -12,9 +13,26 @@ class StudentSearchTest(unittest.TestCase):
     def tearDown(self):
         self.browser.quit()
 
+    def search(self, number):
+        old_page = self.browser.find_element(By.TAG_NAME, "html")
+        box = self.browser.find_element(By.ID, "student-number")
+        box.clear()
+        box.send_keys(number)
+        self.browser.find_element(By.ID, "search-button").click()
+        wait = WebDriverWait(self.browser, 10)
+        wait.until(EC.staleness_of(old_page))
+        wait.until(lambda b: b.execute_script("return document.readyState") == "complete")
+
     def test_s1_initial_page(self):
         self.browser.get("http://127.0.0.1:8000/")
         body = self.browser.find_element(By.TAG_NAME, "body").text
         self.assertIn("Öğrenci Sorgulama", body)
         self.assertIn("Öğrenci numarası giriniz.", body)
         self.assertEqual(self.browser.find_elements(By.ID, "result-card"), [])
+
+    def test_s2_search_ada(self):
+        self.browser.get("http://127.0.0.1:8000/")
+        self.search("20260001")
+        card = self.browser.find_element(By.ID, "result-card").text
+        self.assertIn("Ada Deniz", card)
+        self.assertIn("20260001", card)

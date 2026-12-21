@@ -22,3 +22,11 @@ def test_s5_partial_number_does_not_match():
 
 def test_s6_empty_query_returns_none():
     assert find_student(STUDENTS, "") is None
+
+
+def test_s8_source_unchanged_and_repeatable():
+    before = [dict(student) for student in STUDENTS]
+    first = find_student(STUDENTS, "20260002")
+    second = find_student(STUDENTS, "20260002")
+    assert first == second
+    assert STUDENTS == before

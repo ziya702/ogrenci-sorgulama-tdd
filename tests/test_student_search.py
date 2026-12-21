@@ -30,3 +30,7 @@ def test_s8_source_unchanged_and_repeatable():
     second = find_student(STUDENTS, "20260002")
     assert first == second
     assert STUDENTS == before
+
+
+def test_extra_ignores_surrounding_spaces():
+    assert find_student(STUDENTS, " 20260001 ")["name"] == "Ada Deniz"

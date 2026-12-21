@@ -2,9 +2,21 @@
 <html lang="tr">
 <head>
   <meta charset="utf-8">
-  <title>Öğrenci Sistemi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Öğrenci Sorgulama</title>
+  <style>
+    body { font-family: sans-serif; max-width: 28rem; margin: 3rem auto; padding: 0 1rem; }
+    input, button { font-size: 1rem; padding: .5rem; }
+    #result-card { border: 1px solid #888; border-radius: 8px; padding: 0 1rem; margin-top: 1rem; }
+  </style>
 </head>
 <body>
-  <p>Başlangıç sayfası</p>
+  <h1>Öğrenci Sorgulama</h1>
+  <form id="search-form" method="get" action="/">
+    <label for="student-number">Öğrenci numarası</label>
+    <input id="student-number" name="student_no" type="text">
+    <button id="search-button" type="submit">Ara</button>
+  </form>
+  <p id="message">Öğrenci numarası giriniz.</p>
 </body>
 </html>

@@ -1,5 +1,11 @@
 from django.shortcuts import render
 
+from student_data import STUDENTS
+from student_search import find_student
+
 
 def index(request):
-    return render(request, "index.html")
+    query = request.GET.get("student_no", "")
+    student = find_student(STUDENTS, query) if query else None
+    message = "" if query else "Öğrenci numarası giriniz."
+    return render(request, "index.html", {"student": student, "message": message})

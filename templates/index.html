@@ -17,6 +17,13 @@
     <input id="student-number" name="student_no" type="text">
     <button id="search-button" type="submit">Ara</button>
   </form>
-  <p id="message">Öğrenci numarası giriniz.</p>
+  {% if student %}
+    <div id="result-card">
+      <p>{{ student.name }}</p>
+      <p>{{ student.student_no }}</p>
+    </div>
+  {% elif message %}
+    <p id="message">{{ message }}</p>
+  {% endif %}
 </body>
 </html>

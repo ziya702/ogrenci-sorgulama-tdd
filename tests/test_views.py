@@ -27,3 +27,14 @@ def test_s4_unknown_number_page(client):
     html = client.get("/", {"student_no": "99999999"}).content.decode("utf-8")
     assert 'id="result-card"' not in html
     assert "Öğrenci bulunamadı." in html
+
+
+def test_s6_empty_query_page(client):
+    response = client.get("/", {"student_no": ""})
+    assert response.status_code == 200
+    html = response.content.decode("utf-8")
+    for element_id in ("search-form", "student-number", "search-button"):
+        assert f'id="{element_id}"' in html
+    assert "Öğrenci numarası giriniz." in html
+    assert "Öğrenci bulunamadı." not in html
+    assert 'id="result-card"' not in html

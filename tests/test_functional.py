@@ -36,3 +36,10 @@ class StudentSearchTest(unittest.TestCase):
         card = self.browser.find_element(By.ID, "result-card").text
         self.assertIn("Ada Deniz", card)
         self.assertIn("20260001", card)
+
+    def test_s4_unknown_number_browser(self):
+        self.browser.get("http://127.0.0.1:8000/")
+        self.search("99999999")
+        self.assertEqual(self.browser.find_elements(By.ID, "result-card"), [])
+        body = self.browser.find_element(By.TAG_NAME, "body").text
+        self.assertIn("Öğrenci bulunamadı.", body)

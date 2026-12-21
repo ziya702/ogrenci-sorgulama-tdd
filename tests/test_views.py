@@ -21,3 +21,9 @@ def test_s2_shows_ada(client):
 def test_s3_shows_ege(client):
     html = client.get("/", {"student_no": "20260002"}).content.decode("utf-8")
     assert "Ege Kaya" in html and "Ada Deniz" not in html
+
+
+def test_s4_unknown_number_page(client):
+    html = client.get("/", {"student_no": "99999999"}).content.decode("utf-8")
+    assert 'id="result-card"' not in html
+    assert "Öğrenci bulunamadı." in html

@@ -16,3 +16,8 @@ def test_s2_shows_ada(client):
     html = client.get("/", {"student_no": "20260001"}).content.decode("utf-8")
     assert 'id="result-card"' in html
     assert "Ada Deniz" in html and "20260001" in html
+
+
+def test_s3_shows_ege(client):
+    html = client.get("/", {"student_no": "20260002"}).content.decode("utf-8")
+    assert "Ege Kaya" in html and "Ada Deniz" not in html

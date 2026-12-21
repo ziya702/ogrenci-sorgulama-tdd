@@ -43,3 +43,26 @@ class StudentSearchTest(unittest.TestCase):
         self.assertEqual(self.browser.find_elements(By.ID, "result-card"), [])
         body = self.browser.find_element(By.TAG_NAME, "body").text
         self.assertIn("Öğrenci bulunamadı.", body)
+
+    def test_s7_sequential_searches(self):
+        self.browser.get("http://127.0.0.1:8000/")
+
+        self.search("20260001")
+        card = self.browser.find_element(By.ID, "result-card").text
+        self.assertIn("Ada Deniz", card)
+        self.assertIn("20260001", card)
+
+        self.search("20260002")
+        card = self.browser.find_element(By.ID, "result-card").text
+        self.assertIn("Ege Kaya", card)
+        self.assertIn("20260002", card)
+        body = self.browser.find_element(By.TAG_NAME, "body").text
+        self.assertNotIn("Ada Deniz", body)
+        self.assertNotIn("20260001", body)
+
+        self.search("99999999")
+        self.assertEqual(self.browser.find_elements(By.ID, "result-card"), [])
+        body = self.browser.find_element(By.TAG_NAME, "body").text
+        self.assertIn("Öğrenci bulunamadı.", body)
+        for previous in ("Ada Deniz", "20260001", "Ege Kaya", "20260002"):
+            self.assertNotIn(previous, body)
